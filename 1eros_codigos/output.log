@@ -1,0 +1,14 @@
+nohup: no se tendrá en cuenta la entrada
+archivo 1
+16757 sustantivos al aplicar los primeros filtros en American
+money en TIMELINE_1: True
+Palabras guardadas: 16807
+Pickle guardado en: ../1-gramas/output/
+Sustantivos en TIMELINE: 16807
+Palabras guardadas: 16807
+Pickle guardado en: ../1-gramas/output/TIMELINE_American_3.pkl
+Columnas construidas
+Traceback (most recent call last):
+  File "TIMELINE+SSA+LPC.py", line 269, in <module>
+    coefLPC = auxiliar.lpc(x, ordenLPC)
+AttributeError: module 'auxiliar' has no attribute 'lpc'
