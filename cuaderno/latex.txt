@@ -1,0 +1,302 @@
+{
+	"Tikz": {
+    "prefix": "tz",
+    "body": [
+		"\\begin{tikzpicture}",
+			"${0}",
+		"\\end{tikzpicture}"
+    ],
+    "description": "Un entorno básico de Tikz"
+  },
+  	"Fraccion": {
+    "prefix": "fr",
+    "body": [
+		"\\frac{${1}}{${2}}"
+    ],
+    "description": "Para escribir fracciones"
+  },
+    "Ecuación": {
+    "prefix": "eq",
+    "body": [
+    "\begin{equation}",
+    "\t${1}",
+    "\t\label{eq:${2}}",
+    "\end{equation}",
+    "$0"
+    ],
+    "description": "Ecuación numerada"
+    },
+
+  "Entorno de figuras": {
+    "prefix": "fig",
+    "body": [
+      "\\begin{figure}[H]",
+      "    \\centering",
+      "    \\includegraphics[width=${1}\\textwidth]{${2}}",
+      "    \\vspace{-10pt}",
+      "    \\caption{${4}}",
+      "    \\label{fig:${5}}",
+      "\\end{figure}",
+      "$0"
+    ],
+    "description": "Entorno figure estándar con includegraphics"
+  },
+    "Figura con dos subfiguras": {
+    "prefix": "subfig",
+    "body": [
+    "\begin{figure}[H]",
+    " \centering",
+    "",
+    " \begin{subfigure}{${1:0.48}\textwidth}",
+    " \centering",
+    " \includegraphics[width=\textwidth]{${2}}",
+    " \caption{${3}}",
+    " \label{fig:${4}}",
+    " \end{subfigure}",
+    " \hfill",
+    " \begin{subfigure}{${5:0.48}\textwidth}",
+    " \centering",
+    " \includegraphics[width=\textwidth]{${6}}",
+    " \caption{${7}}",
+    " \label{fig:${8}}",
+    " \end{subfigure}",
+    "",
+    " \caption{${9}}",
+    " \label{fig:${10}}",
+    "\end{figure}",
+    "$0"
+    ],
+    "description": "Figura con dos subfiguras"
+    },
+
+  "Ecuaciones alineadas": {
+    "prefix": "ali",
+    "body": [
+		"\\begin{align}",
+			"\t${1} & = ${2} \\\\",
+			"\t$0",
+      "\t\\label:{eq:}",
+		"\\end{align}"
+    ],
+    "description": "Ecuaciones en modo align"
+  },
+
+  "Derivada parcial de orden n": {
+    "prefix": "pdvn",
+    "body": [
+      "\\frac{\\partial^{${1}}${2}}{\\partial ${3}^$1} $0"
+    ],
+    "description": "Derivada parcial de orden n"
+  },
+
+  "Derivada de orden n": {
+    "prefix": "dvn",
+    "body": [
+      "\\frac{\\mathrm{d}^{${1}}${2}}{\\mathrm{d}${3}^$1} $0"
+    ],
+    "description": "Derivada parcial de orden n"
+  },
+
+  "Flecha limite":{
+    "prefix": "rar",
+    "body": [
+      "\\rightarrow"
+    ],
+    "description": "Flecha finita"
+  },
+    "Series": {
+    "prefix": "serie",
+    "body": [
+    "\sum_{${1}}^{\infty} $0"
+    ],
+    "description": "Sumatoria hasta infinito"
+    },
+
+  "Paquetes":{
+    "prefix": "pq",
+    "body": "\\usepackage[${2}]{${1}} $0"
+
+  },
+
+  "Series":{
+    "prefix": "serie",
+    "body": "\\sum_{${1}}^{\\infty} $0"
+  },
+
+  "Texto matemático":{
+    "prefix": "tx",
+    "body": "\\mathrm{${1}}"
+  },
+  
+  "Simbolo de aproximado":{
+    "prefix": "aprox",
+    "body": "\\approx"
+  },
+
+  "Vector":{
+    "prefix": "vec",
+    "body": "\\va{$1}"  
+  },
+
+  "Versor":{
+    "prefix": "ver",
+    "body": "\\vu*{$1}"  
+  },
+
+  "Referenciar ecuacion":{
+    "prefix": "eqref",
+    "body": "Ec. \\eqref{$1}"  
+  },
+  "Referenciar figura":{
+    "prefix": "figref",
+    "body": "Fig. \\ref{fig:${1}}$0"  
+  },
+  "Definir valores numéricos en Tikz":{
+    "prefix": "tikzcuenta",
+    "body": "\\pgfmathsetmacro{$1}{}"  
+  },
+  "Escribir diferenciales":{
+    "prefix": "dif",
+    "body": "\\,\\mathrm{d}$1"  
+  }
+
+    "Sección": {
+    "prefix": "sec",
+    "body": [
+    "\section{${1ítulo}}",
+    "$0"
+    ],
+    "description": "Insertar una sección"
+    },
+
+    "Subsección": {
+    "prefix": "ssec",
+    "body": [
+    "\subsection{${1ítulo}}",
+    "$0"
+    ],
+    "description": "Insertar una subsección"
+    },
+
+    "Subsubsección": {
+    "prefix": "sssec",
+    "body": [
+    "\subsubsection{${1ítulo}}",
+    "$0"
+    ],
+    "description": "Insertar una subsubsección"
+    },
+
+    "Label": {
+    "prefix": "label",
+    "body": [
+    "\label{${1}}$0"
+    ],
+    "description": "Insertar una etiqueta"
+    },
+
+    "Referencia": {
+    "prefix": "ref",
+    "body": [
+    "\ref{${1}}$0"
+    ],
+    "description": "Insertar una referencia"
+    },
+
+    "Cita": {
+    "prefix": "cite",
+    "body": [
+    "\cite{${1}}$0"
+    ],
+    "description": "Insertar una cita"
+    },
+
+    "Texto en negrita": {
+    "prefix": "bf",
+    "body": [
+    "\textbf{${1}}$0"
+    ],
+    "description": "Texto en negrita"
+    },
+
+    "Texto en cursiva": {
+    "prefix": "it",
+    "body": [
+    "\textit{${1}}$0"
+    ],
+    "description": "Texto en cursiva"
+    },
+
+    "Énfasis": {
+    "prefix": "em",
+    "body": [
+    "\emph{${1}}$0"
+    ],
+    "description": "Texto enfatizado"
+    },
+
+    "Itemize": {
+    "prefix": "item",
+    "body": [
+    "\begin{itemize}",
+    " \item ${1}",
+    " \item ${2}",
+    "\end{itemize}",
+    "$0"
+    ],
+    "description": "Lista con viñetas"
+    },
+
+    "Enumerate": {
+    "prefix": "enum",
+    "body": [
+    "\begin{enumerate}",
+    " \item ${1}",
+    " \item ${2}",
+    "\end{enumerate}",
+    "$0"
+    ],
+    "description": "Lista numerada"
+    },
+
+    "Tabla": {
+    "prefix": "table",
+    "body": [
+    "\begin{table}[H]",
+    " \centering",
+    " \caption{${1}}",
+    " \label{tab:${2}}",
+    " \begin{tabular}{${3 c}}",
+    " ${4}",
+    " \end{tabular}",
+    "\end{table}",
+    "$0"
+    ],
+    "description": "Entorno table básico"
+    },
+
+    "SI": {
+    "prefix": "SI",
+    "body": [
+    "\SI{${1}}{${2}}$0"
+    ],
+    "description": "Número con unidad usando siunitx"
+    },
+
+    "Número SI": {
+    "prefix": "num",
+    "body": [
+    "\num{${1}}$0"
+    ],
+    "description": "Número usando siunitx"
+    },
+
+    "Unidad SI": {
+    "prefix": "unit",
+    "body": [
+    "\si{${1}}$0"
+    ],
+    "description": "Unidad usando siunitx"
+    }
+
+}
