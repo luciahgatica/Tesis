@@ -1,0 +1,24 @@
+plan:
+
+1. Revisar los tests de Python y armar los de MATLAB 
+2. Tener la reunión con Diego y Marcos a las 14
+3. Revisar el calculo de Fourier
+4. Pasar en limpio el cuaderno de laboratorio
+
+
+--------------
+
+Arranque revisando el código de Fourier.
+Al gráficarlo se nota que no devuelve un espectro razonable por lo que sospecho que el calculo de la FFT está mal implementado.
+
+Según entiendo, los pasos para obtener el Fourier son 
+	1. obtiene las oscilaciones peladas (freqrel - trends)
+	2. permuta aleatoriamente las series de sustantivos
+	3. corta en el rango de años que le interesa
+	4. divide por la desviación estándar y luego resta el promedio 
+	5. concatena series oscilatorias
+	6. quita los NaN
+	7. resta promedio (redundante en principio) 
+	8. hace detrend: quita la parte lineal a los datos ie resta un ajuste lineal de estos
+	9. calula la fft, normaliza por el largo de datos en la serie y toma abs
+	10. 

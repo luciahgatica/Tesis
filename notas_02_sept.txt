@@ -1,0 +1,35 @@
+
+
+cuentas de ale que me va a pasar para las compus usar las cuentas de ale en el df 
+mayor trabajo de reproducir y modelar 
+probar otros modos de clusterizar
+hay 3 compus con bastante potencia menos coinbra no solia haber tanto problema con el uso capaz pasar a otra si muchos la estan usando
+12 o 10 para hacer en paralelo 
+tener a mano el num del proceso para matarlo a mano si se cuelga 
+nodehapp?
+entorno del df 
+ssh al entorno del df y luego el login
+ssh apardo@login.df.uba.ar
+ssh alepardo@algarve.df.uba.ar
+htop para ver si alguien está usando la compu
+tiene ubuntu! es desde terminal
+las barras amarillas indican lo libre de la RAM
+se muestran los procesadores que no esten los procesadores al mango
+para salir q
+python input del archivo de python
+nohup no se cierre al cerrar la terminal para eso se define el output con >> archivo.estension &
+el & dice que lo deja en segundo plano
+acceder con fft 
+winscp para enviar archivos o codigos al servidor del df
+hay que armar el tunel con nombre login.df.uba.ar + usuario + pass -> conectar a algarve
+una vez en la carpeta de los codigos
+nohup python3 codigos.py >> output.log 2>&1 &
+para que mande los errores 2>&1
+para matar el proceso kill -9 765593
+cat mylog.log
+>> para apendear, > crea un nuevo archivo
+tambien se puede mover desde terminal pero winscp
+para cerrar todo exit n veces
+
+
+nohup python3 TIMELINE+SSA.py > output.log 2>&1 &

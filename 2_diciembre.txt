@@ -1,0 +1,28 @@
+plan del día:
+
+1. Hoy hay reu de grupo! No olvidar; compre palmeritas :D
+2. Continuar con los códigos de comunidades, correr para Louvain y contrastar con MATLAB si llego
+3. Generar la base en MATLAB!
+4. Emparchar los resultados de Fourier y contrastarlos con LPC
+5. Hacer los códigos con COHA
+
+----------------------------
+
+
+Arranque emparchando los códigos de la IA que no daban gráfico con todo el TIMELINE porque usaban un párametro de TEST que quedó desactualizado. Ahora está en proceso. 
+
+
+Me gustaría limpiar las líneas innecesarias de la IA  y pasar las funciones a auxiliar.py para liberar el archivo y mejorar su legibilidad pero no es prioridad ahora mismo.
+
+
+
+Visto que es factible usar los algortimos de comunidades con igraph sobre los sistemas, me queda como primer prioridad avanzar corriendo los  algoritmos de MATLAB para liberarme de el servidor.
+Llegue hasta el SSA y se rompe. Entiendo que hay una incompatibilidad entre los campos del struct de MATLAB y cómo los lee scipy en el archivo que hace SSA en python de Ale. Para repararlo debería ver cómo son los campos del struct y ver de leerlos bien en python. Apenas lo tenga me conviene sumarlo aca.
+
+
+de la reunión con Marcos hoy:
+
+	1. Sigamos con la comparación LPC-Fourier y veamos que de lo mismo. avisar cuando este
+	2. Pensemos un esquema para ir avanzando en paralelo con Marcos y Diego; con Marcos 	ver comunidades y con Diego desarrollar los TEST entre bases
+	3. Investigar si alguien contrastó los algoritmos de comunidades en revistas de 	confianza (science, pnas, etc)
+	4. Seguir explorando la parte de comunidades 

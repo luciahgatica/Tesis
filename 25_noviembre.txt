@@ -1,0 +1,104 @@
+pendientes:
+
+1. continuar los testeos paso a paso de los códigos
+	los de python están bien encarados pero falta usarlos. 
+	los de matlab toca armarlos desde cero
+2. armar la lista de dudas para marcos
+3. armar la matriz de correlación entre series osc de sust para hacer comunidades sobre el grafo
+4. preguntar y planear secciones en informe de avance de tesis + doc?
+5. analizar COHA
+6. Probar con Fourier en lugar de LPC para ver cómo cambia
+
+---------------------------------------------
+
+en el día se avanzó con:
+
+Arranqué corrigiendo legibilidad y agregando los test a TIMELINE+SSA+LPC.py
+Deje el script de python corriendo para las bases: 
+['American', 'British', 'Italian', 'French', 'German', 'Spanish',  'Russian']
+de forma de obtener TODOS los TEST, TIMELINEs y LPCs de nuevo, lematizando únicamente en español, italiano, aleman y frances, con la misma semilla que la última vez y trackeando la evolución de 'dinero' en sus distintas variantes por idioma.
+
+Also: Guarde por separado los códigos que armaron el primer set de datos MUY similar al paper. Debería mantener algún historial de versiones? Con qué criterio lo armo?
+
+Quiero armar las verificaciones en MATLAB, para eso comence corrigiendo las rutas a archivos
+Hay que estar atento que las / en las rutas sean / (típico de linux) y no \ (de windows). 
+
+ejemplo: datadir = ['/home/alepardo/CódigosLu/1-gramas/' nombre '/sorted/'];
+
+la orden para correr MATLAB, cerrando la terminal y guardando los outputs en un archivo log es
+'''
+nohup /usr/local/MATLAB/R2018a/bin/matlab -nodisplay -nosplash -nodesktop -r "run_TIMELINE" > matlab.log 2>&1 &
+'''
+donde run_TIMELINE.m es un archivo que dice a la terminal del servidor que cierre MATLAB al finalizar de correr los códigos.
+
+Tuve varios problemas con las rutas de los archivos en los códigos de MATLAB asi que use rutas absolutas. Me gustaría probar con rutas relativas a futuro pero los códigos de Ale especifican que se usan rutas absolutas en ellos.
+Una vez que terminen los códigos de MATLAB de correr puedo contrastar listas en italiano para TIMELINE_1
+
+
+
+
+quedaba una versión vieja de auxiliar y no corria LPC asi que lo actualice y anduvo.
+Agregue un código para ver Fourier además de LPC con mucha ayuda de la IA asi que toca revisarlo después. Por ahora el bloque agregado es:
+
+'''
+from scipy.signal import freqz, find_peaks, detrend, butter, filtfilt
+from scipy.ndimage import uniform_filter1d
+
+N_words = OSC.shape[1]
+N_years = OSC.shape[0]
+
+Fs_four = 1.0
+L_four = N_words * N_years
+
+# Acumuladores para media y varianza (Welford)
+mean_four = None
+M2_four = None
+for n in range(nrepes):
+        OSC_perm = OSC[:, np.random.permutation(N_words)]
+        # Concatenar columnas, equivalente a MATLAB vec(:)'
+        x_four = OSC_perm.flatten(order="F")
+
+        # Eliminar NaN/inf
+        x_four = x_four[np.isfinite(x_four)]
+        x_four = x_four - np.mean(x_four)
+        x_four = detrend(x_four, type="linear")
+        L = len(x_four)
+        Y = np.fft.rfft(x_four)
+
+        # Espectro de amplitud unilateral
+        P1 = np.abs(Y) / L
+        if L % 2 == 0:
+            P1[1:-1] *= 2
+        else:
+            P1[1:] *= 2
+
+        f = np.fft.rfftfreq(L, d=1/Fs_four)
+        fr = 1 / N_years
+        for j in range(1, 51):
+            target_f = fr * j
+            indmin = np.argmin(np.abs(f - target_f))
+            if 0 < indmin < len(P1) - 1:
+                P1[indmin] = (P1[indmin - 1] + P1[indmin + 1]) / 2
+        P1_smooth = uniform_filter1d( P1, size=smooth_four, mode="nearest")
+
+        if mean_four is None:
+            mean_four = P1_smooth.copy()
+            M2_four = np.zeros_like(P1_smooth)
+        else:
+            delta = P1_smooth - mean_four
+            mean_four += delta / (n + 1)
+            M2_four += delta * (P1_smooth - mean_four)
+        
+f_four = f
+yFour = mean_four
+if nrepes > 1:
+        yFourstd = np.sqrt(M2_four / (nrepes - 1))
+else:
+        yFourstd = np.zeros_like(yFour)
+'''
+
+sumado a guardar en el dict MM y exportar en un archivo 'Fourier_LPC_{base}.pkl'
+
+No llego a esperar que termine asi que lo voy a dejar corriendo y la semana que viene lo repaso
+
+Contu me dijo que el informe de avance será cortito y para la altura de marzo prob. Por ahora lo dejo de lada más tranquila.

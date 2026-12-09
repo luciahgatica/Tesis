@@ -1,0 +1,16 @@
+# Dependencias del pipeline Python (Sustantivos/Code/Pipeline/python).
+# Probado con Python 3.12.
+#
+# Instalar con:  pip install -r requirements.txt
+# (recomendado usar un entorno virtual: python -m venv venv && venv\Scripts\activate)
+
+numpy
+scipy
+pandas
+pyarrow         # backend de lectura/escritura .parquet (timeline_io.py, formato final de build_timeline_database.py)
+pyts            # SSA: pyts.decomposition.SingularSpectrumAnalysis (build_timeline_database.py)
+nltk            # stemming: nltk.stem.SnowballStemmer (build_timeline_database.py, --enable-stemming)
+networkx>=3.0   # Louvain: networkx.algorithms.community.louvain_communities
+python-igraph   # Leiden: representacion de grafo (community_leiden.py)
+leidenalg       # Leiden: algoritmo de particionado (community_leiden.py)
+openpyxl        # lectura opcional de Data/*_PluralesIrregulares.xlsx (--enable-plural-collapse)

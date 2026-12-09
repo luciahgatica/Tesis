@@ -1,0 +1,28 @@
+plan del día:
+
+1. avanzar con los algoritmos de comunidades para independizarme de la base de datos en este paso
+2. repasar los códigos que generan los TIMELINE para armar test robustos de la información que sale de estos
+
+---------------
+
+
+
+Cómo encontre ayer, conviene usar igraph en lugar de NetworkX pues igraph se basa en C y está mucho más optimizada en el uso de RAM que NetworkX. 
+
+Arranqué el día instalando ambas librerias y actualizando pip. Además, agregué comentarios pertinentes a la versión en Python de ParOrdenPares (función de Ale adaptada)
+
+Me gustaría interpretar cuál es la acción de ArmaB_par sobre el sistema antes de realizar Louvain o cualquier otro algoritmo de comunidades
+
+
+Las matrices sparse son matrices de data dispersa, por ejemplo, matrices con muchos ceros. En estos casos, resulta mucho más conveniente, en lo que a memoria respecta, guardar los índices no nulos de la matriz con sus respectivas entradas a generar una matriz densa de ceros. Es muy probable que las correlaciones en fase sean de este estilo. Esto se mantiene en la modularidad?
+
+Ale iba guardando los grafos tras una cantidad de iteraciones que es el motivo para definirse el ventaneo temporal. Tiene sentido separar Louvain en ventanas y luego juntarlas?
+
+
+
+
+---------------------
+
+
+
+¿Qué hace el párametro anchos en el código de Ale? -> junto al párametro saltos, define los frames cómo : frames = np.arange(1, len(OSC[0])-ancho, salto) y dan una suerte de ventaneo temporal a la red según los parámetros ancho y salto.

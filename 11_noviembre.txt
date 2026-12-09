@@ -1,0 +1,213 @@
+¿Cuál es el plan del día?
+
+Resolver LPC y arrancar con comunidades si da el tiempo.
+
+¿Qué avance hoy?
+
+deje un código de LPC capaz funcional a la fecha al final del .txt
+se usa en TIMELINE+SSA+LPC.py declarando la base y procediendo con el análisis. 
+A la hora de escribir esto debería estar en proceso en oporto.
+
+-------------------------
+
+*Comunidades*
+
+de la tesis doctoral de Alejandro tengo este extracto MUY importante:
+"representamos las relaciones entre palabras como un grafo, donde cada nodo es un sustantivo y los enlaces se ponderan con una medida de similaridad Aij entre sus series temporales. Esta medida la definimos de distinta forma según la componente considerado: usamos correlación de fase para las componentes oscilatorias o(t) y distancia euclideana para las tendencias tr(t)."
+
+
+Mientras estoy armando un código que haga Louvain en comunidades.py, por ahora:
+
+Funciones de MATLAB pasadas a Python con IA:
+def ParOrdenPares(OSC, frames, ancho):
+    N = OSC.shape[0]
+    fase = np.unwrap(np.angle(hilbert(OSC, axis=1)), axis=1)
+    L = len(frames)
+    ParPar = np.zeros((N, N, L))
+
+    # Recorrer pares de osciladores
+    for i in range(N-1):
+        for j in range(i+1, N):
+            # Parametro de orden para el par (i,j)
+            par = np.abs(np.mean(np.exp(1j * fase[[i, j], :]), axis=0))
+
+            # Evaluar cada intervalo temporal
+            for t, frame in enumerate(frames):
+                partime = par[frame:frame+ancho+1]
+                ParPar[i, j, t] = np.mean(partime)
+                ParPar[j, i, t] = ParPar[i, j, t]
+    return ParPar
+
+def ArmaB_par(metrica, gamma):
+    A = np.asarray(metrica, dtype=float)
+    k = np.sum(A, axis=1)
+    twom = np.sum(k)
+    B = A - gamma * np.outer(k, k) / twom
+    return B
+
+def HaceLouvainPar(ParPar, gamma, frames):
+
+    # Dimensiones de la red
+    N = ParPar.shape[0]
+    T = len(frames)
+    Part = np.zeros((N, T), dtype=int)
+    ncoms = 0
+    for t in range(T):
+        ventana = ParPar[:, :, t]
+
+        # Construir matriz de modularidad
+        B = ArmaB_par(ventana, gamma)
+        S, q = iterated_genlouvain(B, 10000, 0, 0) ---------- Problema!!
+
+        # Guardar partición
+        Part[:, t] = S
+        ncoms += len(np.unique(S))
+
+    M = {"Particion": Part, "gamma": gamma, "ncoms": ncoms}
+    return M
+
+
+output_root = f'1-gramas/output/'
+base = 'American'
+with open(output_root + f'TIMELINE_{base}_3.pkl', "rb") as entry:
+    TIMELINE = pickle.load(entry)
+
+anchos = [75, 199] #;% 50 30];
+saltos = [15, 36] #;% 10 5];
+gammas = [1.18] #[1.4 1.45 1.5];
+
+OSC = []
+for noun, data in TIMELINE.items():
+    OSCi = data[-1]
+    OSC.append(OSCi)
+
+OSC = np.array(OSC)
+OSC -= np.tile(np.mean(OSC, axis=1)[:, np.newaxis], (1, 200))
+OSC /= np.tile(np.max(OSC, axis=1)[:, np.newaxis], (1, 200))
+
+SS = {}
+for inda in range(len(anchos)):
+    ancho = anchos[inda]
+    salto = saltos[inda]
+    frames = np.arange(1, len(OSC[0])-ancho, salto)
+    t0 = time.time()
+
+    ParPar = ParOrdenPares(OSC, frames, ancho)
+    print(f'Oscilación {inda} - {abs(t0 - time.time())/60} minutos')
+
+    for ind in range(len(gammas)):
+        gamma = gammas[ind]
+	......
+	Queda continuar desde este punto
+
+
+El problema de la función reside en que iterated_genlouvain es una función armada por un grupo de investación para pasarla a MATLAB. 
+
+Voy a investigar cómo sustituirla por alguna función/es de la libreria PyGenStability
+
+Los códigos que dejó Alejandro armados con Claude tienen el siguiente comentario:
+"MATLAB usa el toolbox externo GenLouvain (`iterated_genlouvain`); en Python no hace falta ninguna dependencia rara: `networkx.algorithms.community.louvain_communities` ya implementa el mismo algoritmo (Blondel et al. 2008) con el mismo parametro de resolucion `gamma`."
+Por lo tanto me inclino por probar con networkx directamente antes de instalar librerias innecesarias.
+
+--------------------------
+
+import time
+t0 = time.time()
+ordenLPC = 50
+nfft = 512
+fs = 1.0
+nrepes = 75 
+MM = {}
+
+with open(output_root + f'TIMELINE_{base}_3.pkl', "rb") as entry:
+    TIMELINE = pickle.load(entry) # Data sin normalizar
+series_concat = []
+for noun, data in TIMELINE.items():
+    series_concat.append(data[3])
+
+def lpc(x, order):
+    """
+    Estimación LPC mediante autocorrelación y ecuaciones
+    de Yule-Walker, equivalente en método a MATLAB lpc.
+
+    Devuelve a = [1, a1, ..., a_order].
+    """
+    x = np.asarray(x, dtype=float)
+    x = x - np.mean(x)
+
+    # Autocorrelación sesgada (normalizada por N)
+    r_full = np.correlate(x, x, mode="full")
+    r = r_full[len(x) - 1:] / len(x)
+
+    # Ecuaciones de Yule-Walker:
+    coef = solve_toeplitz(r[:order], -r[1:order + 1])
+    return np.r_[1.0, coef]
+
+MM = []
+columnas = []
+
+for word, items in TIMELINE.items():
+    # years = np.asarray(items[1])
+    freqrel = np.asarray(items[3], dtype=float)
+    trend = np.asarray(items[4], dtype=float)
+
+    # Misma señal que en MATLAB:
+    osc = freqrel - trend
+
+    # # Solo series completas y con años coincidentes
+    # if (len(osc) != last_year - first_year + 1 or 
+    #     not np.array_equal(years, np.arange(first_year, last_year + 1))):
+    #     continue
+
+    columnas.append(osc)
+    # if abs(t0 - time.time) > 60:
+    #     print('Pasó 1 minuto')
+    #     break
+
+# Filas = years; columnas = noun
+OSC = np.column_stack(columnas)
+
+# std y mean se calculan por columna.
+stds = np.std(OSC, axis=0, ddof=1)
+medias = np.mean(OSC, axis=0)
+
+valid = np.isfinite(stds) & (stds > 0) & np.isfinite(medias)
+OSC = OSC[:, valid]
+stds = stds[valid]
+medias = medias[valid]
+OSC = OSC / stds
+OSC = OSC - np.mean(OSC, axis=0)
+x = OSC.flatten(order="F")
+
+Amps = np.zeros((nrepes, nfft))
+
+for n in range(nrepes):
+    coefLPC = lpc(x, ordenLPC)
+    w, h = freqz([1.0], coefLPC, worN=nfft, fs=fs)
+    Amps[n, :] = 20 * np.log10(np.maximum(np.abs(h), 1e-15))
+
+# Promedio y desviación estándar entre repeticiones
+y = np.mean(Amps, axis=0)
+ystd = np.std(Amps, axis=0, ddof=1)
+
+# Encontrar picos como findpeaks(y, w)
+peaks, _ = find_peaks(y)
+peak_freq = w[peaks]
+peak_power = y[peaks]
+
+ind = peak_freq <= 0.2
+
+MM.append({"base": base, "xLPC": w, "yLPC": y, "aLPC": coefLPC, "xFour": np.array([]),
+    "yFour": np.array([]), "yLPCstd": ystd, "pks": peak_power[ind],
+    "loks": peak_freq[ind], "n_words": int(OSC.shape[1]), "n_samples": int(len(x))})
+
+with open(output_root + 'LPC', "wb") as f:
+    pickle.dump(MM, f, protocol=pickle.HIGHEST_PROTOCOL)
+print(f"Guardado en: {output_root}")
+
+
+¿Qué falta corregir, mejorar, etc.? 
+
+Necesito arrelgar la parte de comunidades
+No entiendo bien cómo construir la red en un sentido operativo, ¿qué correlación angular debería tomar? ¿Cuál es la cuenta exacta que tengo que reproducir para construir el grafo?
+Marcos me pidió armar una lista con los pasos que me generen dudas del armado de la base, ¿cuáles son? Me tengo que sentar a hacerlo. Me gustaría discutir algunos criterios.

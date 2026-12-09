@@ -1,0 +1,33 @@
+¿Cómo armarmos TEST de confianza para ver la calidad de los datos? 
+
+Qué evaluamos y contra qué contrastamos?
+
+Tenemos datos TIMELINE de cada idioma del análisis
+cada uno tiene campos:
+
+
+* sustantivo filtrado ej. manzana
+* sustantivos colapsados ej. [manzana, manzanas, MANZANA]
+* rango de años a considerar
+* apariciones totales por año
+* frecuencia relativa de aparición por año
+* trends extraídos con SSA
+* componente oscilatoria calculada desde trends y emprolijada
+
+
+tanto en MATLAB cómo en Python. 
+
+Ideas: 
+
+* Agarrar un grupo de sustantivos y ver si sus apariciones son iguales en MATLAB y en Python. Luego, lo mismo con Trends y con la componente oscilatoria
+
+interiorizarnos de los pasos 
+
+
+pongamos cómo objetivo ver si logramos llegar a los mismo
+esperaria como maximo que den exactamente igual
+si no veamos  donde se separan
+
+tal vez son parametros por x 
+
+pongamos jueves 10 a las 12 am - 13 am

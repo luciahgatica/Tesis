@@ -1,0 +1,38 @@
+plan del día:
+
+agregar verificaciones paso a paso los códgios py y mat para contrastar los outputs
+agregar la función de autocorrelación a comunidades.py según lo charlado con diego
+armar la lista de preguntas de criterios para marcos
+
+--------------
+
+que se hizo?
+
+idea: genero una lista de 100 sust elegidos aleatoriamente entre los generados por el c+odigo py. voy a trackearlos iteración a iteración en python y luego buscarlos en MATLAB. 
+
+Por ahora agrego una primer selección de data:
+'''
+TEST = dict(random.sample(list(TIMELINE.items()), 100))
+with open(test_path + f'TIMELINE_{base}_TEST_1.pkl', 'wb') as f:
+    pickle.dump(TEST, f, protocol=pickle.HIGHEST_PROTOCOL)
+with open(test_path + f'noun_list_{base}.txt', 'wt') as f:
+    for i in list(TEST.keys()):
+        f.write(i)
+print(list(TEST.keys()))
+'''
+por reproducibilidad defino random.seed(60)
+
+
+
+
+
+busque como correr matlab desde el servidor. para eso busque la ruta de matlab en oporto: /usr/local/MATLAB/R2018a/bin/matlab
+
+según chatgpt puedo correr los códigos con 
+'''
+nohup /usr/local/MATLAB/R2018a/bin/matlab \
+-nodisplay -nosplash -nodesktop \
+-r "run('RUTA'); exit" \
+> matlab.log 2>&1 &
+'''
+donde RUTA debe reemplazarse por la ubicación correspondiente en el usuario.

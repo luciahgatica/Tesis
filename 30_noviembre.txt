@@ -1,0 +1,21 @@
+para resolver hoy:
+
+1. Diego me planteó que piense cómo independizarme del servidor considerando que está llegando Enero, para eso
+	a. Ver los archivos de Python y de MATLAB para constrastar los outputs 
+	b. Estimar qué partes del análisis van a necesitar sí o sí del servidor y armar un plan para resolverlas
+
+-----------------------------------------------
+
+
+
+Sé que necesito sí o sí ayuda del servidor para generar los TIMELINE. Antes de que cierre el pabellón en verano debería tenerlos BIEN generados
+
+Debería armar los algoritmos para armar los grafos y generar comunidades para ver si requiero del servidor o no. Dependerá de mis grafos (ej: American 16kx16k) y de los algoritmos a usar (Louvain corre en O(nlog(n))). Consultando con la IA convendrán implementaciones con igraph en lugar de networkx para reducir drásticamente los tiempos pues está basada en C en lugar de Python pero igualmente requeriría del servidor pues necesitaría, al menos, 32gb de RAM.
+
+Al armar el grafo conviene implementar las aristas como np.array o matrices dispersas de SciPy (scipy.sparse.csr_matrix).
+
+
+
+
+
+

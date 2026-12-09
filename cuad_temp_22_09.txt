@@ -1,0 +1,13 @@
+trends y osc de atras para adelante el codigo por ahora
+
+ssa es 1 por sust 
+cada uno da info para timeline -> trends y osc
+trends con ssa y osc a partir de freqrel y trends
+donde freqrel es samples / totales anuales
+
+la primer linea de los archivos post ssa es el sust en cuestion
+la segunda son los trends
+se puede guardar osc como la 3 o obtenerla como freqrel-trends
+
+los timeline de alejandro son:
+word - wordorig (de qué sust viene, mayusculas, plural, simbolos que colapso en una linea de data) - samples - year - freqrel - totalcounts - trend - osc
